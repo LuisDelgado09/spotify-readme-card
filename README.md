@@ -36,3 +36,10 @@ Abre `http://127.0.0.1:3000/` para ver la vista previa local de los layouts disp
 | `mock` | `true`, `false` | `false` |
 
 > Consulta [docs/ROADMAP.md](./docs/ROADMAP.md) para ver el plan completo de fases y ramas.
+
+## Licencia y Aviso Legal
+
+- **Licencia:** Distribuido bajo la licencia [MIT](./LICENSE).
+- **Marcas registradas y atribución:** Este proyecto **no está afiliado, patrocinado ni respaldado por Spotify AB**. *Spotify*, su logotipo, las portadas de álbumes y los metadatos de reproducción son propiedad de **Spotify AB** y de sus respectivos titulares de derechos. Todas las tarjetas enlazan directamente de regreso al contenido original en Spotify (`/api/open`).
+- **Privacidad y uso de la API:** Pensado para uso personal y no comercial (cada usuario despliega su propia instancia con sus propias credenciales de Spotify Developer). No almacena información personal, portadas ni metadatos en bases de datos; los datos se procesan al vuelo con caché temporal de corta duración.
+
