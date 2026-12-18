@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "node scripts/dev.js",
-    "auth": "node scripts/auth.js"
+    "auth": "node scripts/auth.js",
+    "test": "node --test"
   },
   "keywords": [
     "spotify",
