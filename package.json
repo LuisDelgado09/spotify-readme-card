@@ -1,0 +1,22 @@
+{
+  "name": "spotify-readme-card",
+  "version": "1.0.0",
+  "description": "Dynamic real-time Spotify SVG card for GitHub README profiles, powered by Node.js serverless functions on Vercel.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "auth": "node scripts/auth.js"
+  },
+  "keywords": [
+    "spotify",
+    "svg",
+    "github-readme",
+    "vercel",
+    "serverless",
+    "nodejs"
+  ],
+  "license": "MIT"
+}
