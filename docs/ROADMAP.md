@@ -36,10 +36,10 @@ Este documento resume la arquitectura, decisiones técnicas acordadas y el plan 
 - [ ] Evaluar e integrar extracción de color predominante de la portada (ej. `jpeg-js`).
 - [ ] Calcular luminancia relativa y contraste WCAG (AA/AAA) en `lib/utils.js` para elegir texto blanco o negro automáticamente cuando `theme=adaptive`.
 
-### 🔜 Fase 2C — Rama `feat/web-configurator`
-- [ ] Crear `public/index.html` (configurador interactivo estático): controles para `layout`, `theme`, `lang`, `radius`, `hide_status`, `hide_progress`, vista previa SVG en vivo y botón para copiar el snippet Markdown con un clic.
-- [ ] Actualizar `scripts/dev.js` para servir `public/index.html` en `/` cuando exista.
+### ✅ Fase 2C — Configurador Web (`public/index.html`)
+- [x] Crear `public/index.html` (configurador interactivo estático): controles para `layout`, `theme`, `lang`, `radius`, `hide_status`, `hide_progress`, vista previa SVG en vivo y botón para copiar el snippet Markdown con un clic.
+- [x] Actualizar `scripts/dev.js` para servir `public/index.html` en `/` cuando exista.
 
-### 🔜 Fase 3 — Rama `docs/readme-and-tests`
-- [ ] Pruebas unitarias con `node --test` (nativo de Node 18+) para `lib/utils.js` y renderizado de plantillas SVG.
-- [ ] Completar `README.md` profesional para portafolio: guía paso a paso de Spotify + Vercel, tabla completa de parámetros y galería visual de layouts/temas.
+### ✅ Fase 3 — Tests y README Técnico
+- [x] Pruebas unitarias con `node --test` (nativo de Node 18+) para `lib/utils.js` y renderizado de plantillas SVG.
+- [x] Completar `README.md` profesional para portafolio: arquitectura, guía paso a paso de Spotify + Vercel, tabla completa de parámetros y aviso legal.

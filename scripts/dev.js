@@ -1,4 +1,6 @@
 import http from 'node:http';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { loadEnvFiles } from './env.js';
 import { hasSpotifyCredentials } from '../lib/spotify.js';
 import spotifyHandler from '../api/spotify.js';
@@ -113,8 +115,13 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (url.pathname === '/') {
+      const publicIndex = resolve(process.cwd(), 'public', 'index.html');
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.status(200).send(renderPreviewHtml(!hasSpotifyCredentials()));
+      if (existsSync(publicIndex)) {
+        res.status(200).send(readFileSync(publicIndex, 'utf8'));
+      } else {
+        res.status(200).send(renderPreviewHtml(!hasSpotifyCredentials()));
+      }
       return;
     }
 

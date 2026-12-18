@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spotify README Card — Configurator</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #1db954;
+      --accent-hover: #1ed760;
+      --input-bg: #0d1117;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 40px 20px 64px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .repo-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      transition: border-color 0.15s ease;
+    }
+    .repo-link:hover { border-color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    select, input[type="range"] {
+      width: 100%;
+    }
+    select {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    .range-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .range-row label { margin-bottom: 0; }
+    .range-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .checks {
+      display: grid;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text);
+      cursor: pointer;
+      margin: 0;
+    }
+    .check-label input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .preview-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 24px;
+      background: #0d1117;
+      transition: background 0.2s ease;
+    }
+    .preview-stage.light-stage {
+      background: #f6f8fa;
+      border-color: #d0d7de;
+    }
+    .preview-stage img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .stage-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .stage-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .bg-toggle {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .bg-toggle:hover { color: var(--text); border-color: var(--muted); }
+    .snippet-box {
+      margin-top: 18px;
+    }
+    .snippet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    pre {
+      margin: 0;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #c9d1d9;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .btn {
+      background: var(--accent);
+      color: #07120b;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Spotify README Card</h1>
+        <p class="subtitle">Generador dinámico de tarjetas SVG en tiempo real para tu perfil de GitHub.</p>
+      </div>
+      <a class="repo-link" href="https://github.com/LuisDelgado09/spotify-readme-card" target="_blank" rel="noopener">
+        Ver en GitHub →
+      </a>
+    </header>
+
+    <div class="grid">
+      <aside class="panel">
+        <div class="field">
+          <label for="layout">Layout</label>
+          <select id="layout">
+            <option value="terminal" selected>terminal (Neofetch / consola)</option>
+            <option value="card">card (clásica)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option value="dark" selected>dark</option>
+            <option value="light">light</option>
+            <option value="transparent">transparent (auto GitHub)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="lang">Idioma</label>
+          <select id="lang">
+            <option value="es" selected>Español (es)</option>
+            <option value="en">English (en)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="range-row">
+            <label for="radius">Border Radius</label>
+            <span class="range-val" id="radius-val">12px</span>
+          </div>
+          <input id="radius" type="range" min="0" max="32" value="12" />
+        </div>
+
+        <div class="field checks">
+          <label class="check-label">
+            <input id="hide_status" type="checkbox" />
+            Ocultar estado / ecualizador
+          </label>
+          <label class="check-label">
+            <input id="hide_progress" type="checkbox" />
+            Ocultar barra de progreso
+          </label>
+        </div>
+      </aside>
+
+      <main class="panel">
+        <div class="stage-bar">
+          <span class="stage-title">Vista previa en vivo (clic abre Spotify)</span>
+          <button type="button" class="bg-toggle" id="bg-toggle">Fondo claro / oscuro</button>
+        </div>
+
+        <div class="preview-stage" id="stage">
+          <a id="open-link" href="/api/open" target="_blank" rel="noopener">
+            <img id="preview-img" src="/api/spotify?layout=terminal&theme=dark" alt="Spotify README Card Preview" />
+          </a>
+        </div>
+
+        <div class="snippet-box">
+          <div class="snippet-header">
+            <span class="stage-title">Markdown para tu GitHub README</span>
+            <button type="button" class="btn" id="copy-btn">Copiar Markdown</button>
+          </div>
+          <pre id="markdown-out"></pre>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      Zero-dependency Node.js Serverless API on Vercel · Not affiliated with Spotify AB.
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      layout: document.getElementById('layout'),
+      theme: document.getElementById('theme'),
+      lang: document.getElementById('lang'),
+      radius: document.getElementById('radius'),
+      radiusVal: document.getElementById('radius-val'),
+      hideStatus: document.getElementById('hide_status'),
+      hideProgress: document.getElementById('hide_progress'),
+      img: document.getElementById('preview-img'),
+      markdown: document.getElementById('markdown-out'),
+      copyBtn: document.getElementById('copy-btn'),
+      stage: document.getElementById('stage'),
+      bgToggle: document.getElementById('bg-toggle'),
+    };
+
+    function buildQuery() {
+      const params = new URLSearchParams();
+      params.set('layout', els.layout.value);
+      params.set('theme', els.theme.value);
+      if (els.lang.value !== 'es') params.set('lang', els.lang.value);
+      if (els.radius.value !== '12') params.set('radius', els.radius.value);
+      if (els.hideStatus.checked) params.set('hide_status', 'true');
+      if (els.hideProgress.checked) params.set('hide_progress', 'true');
+      return params.toString();
+    }
+
+    function update() {
+      els.radiusVal.textContent = `${els.radius.value}px`;
+      const query = buildQuery();
+      const origin = window.location.origin;
+      const svgUrl = `${origin}/api/spotify?${query}`;
+      const openUrl = `${origin}/api/open`;
+
+      els.img.src = `/api/spotify?${query}`;
+      els.markdown.textContent = `[![Spotify](${svgUrl})](${openUrl})`;
+
+      if (els.theme.value === 'light') {
+        els.stage.classList.add('light-stage');
+      } else if (els.theme.value === 'dark') {
+        els.stage.classList.remove('light-stage');
+      }
+    }
+
+    ['layout', 'theme', 'lang', 'radius', 'hideStatus', 'hideProgress'].forEach((k) => {
+      els[k].addEventListener('input', update);
+      els[k].addEventListener('change', update);
+    });
+
+    els.bgToggle.addEventListener('click', () => {
+      els.stage.classList.toggle('light-stage');
+    });
+
+    els.copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(els.markdown.textContent);
+        els.copyBtn.textContent = '¡Copiado!';
+        setTimeout(() => {
+          els.copyBtn.textContent = 'Copiar Markdown';
+        }, 1800);
+      } catch {
+        els.copyBtn.textContent = 'Error al copiar';
+      }
+    });
+
+    update();
+  </script>
+</body>
+</html>
