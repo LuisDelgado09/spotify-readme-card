@@ -45,7 +45,13 @@ const server = http.createServer(async (req, res) => {
   const code = url.searchParams.get('code');
   const error = url.searchParams.get('error');
 
-  if (error || !code || returnedState !== state) {
+  if (!code && !error) {
+    res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end('<h2>Abre primero la URL de autorización de Spotify en tu navegador.</h2>');
+    return;
+  }
+
+  if (error || returnedState !== state) {
     res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end('<h2>Error en la autorización de Spotify. Revisa la terminal.</h2>');
     console.error('\n❌ Autorización cancelada o inválida:', error || 'state mismatch');
